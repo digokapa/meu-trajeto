@@ -41,8 +41,9 @@ main{max-width:760px;margin:auto;padding:4px 18px 120px}
 .tx{text-align:left;min-height:48px;padding:3px 0;line-height:1.3}.tx small{display:block;color:var(--soft);font-size:15px;margin-top:1px}.on .tx b{color:var(--soft)}
 .tx b{font-weight:600;font-size:18px}.h{color:var(--soft);font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .more{grid-column:2/-1;padding:2px 0 10px}.more ul,.more ol{margin:0 0 10px;padding-left:20px}
-.ex{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:8px;margin-bottom:10px}.ex div{background:var(--seabg);border-radius:10px;padding:6px;text-align:center;font-size:14px;line-height:1.2}.ex svg{width:100%;color:var(--sea)}
+.ex{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px;margin-bottom:10px}.ex div{background:var(--seabg);border-radius:10px;padding:8px 12px 8px 8px;display:flex;gap:12px;align-items:center;font-size:15px;line-height:1.3}.ex b{display:block;font-size:16px}.ex svg{width:88px;flex:none;color:var(--sea)}
 .btn{background:var(--sea);color:var(--on);border-radius:12px;padding:10px 18px;font-weight:700;min-height:50px}.btn.b2{background:var(--seabg);color:var(--ink)}.btn:disabled{opacity:.5}
+.ser{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-wrap:wrap;gap:8px}.ser li{display:flex;align-items:center;gap:6px;border:2px solid var(--line);border-radius:20px;padding:4px 12px;font-size:16px;color:var(--soft)}.ser svg{width:18px}.ser .sim{background:var(--sun);border-color:var(--sun);color:#0b2a33;font-weight:600}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
 .box{background:var(--seabg);border-radius:14px;padding:16px;margin:18px 0}.box.c{background:var(--coralbg)}.box>:last-child{margin-bottom:0}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}.chips button{border:2px solid var(--line);border-radius:22px;padding:6px 14px;background:var(--bg);font-size:16px}.chips [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -80,44 +81,60 @@ const DN=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'],MN='
 const num=n=>String(n).replace('.',',');
 
 /* ---------- plano ---------- */
-const HAB={palavra:['Palavra',5],mov:['Movimento',4],sono:['Sono',5],comida:['Comida',5],leitura:['Leitura',4]};
+const HAB={palavra:['Palavra',5],mov:['Academia',5],sono:['Sono',5],comida:['Comida',5],leitura:['Leitura',4]};
 const LIV=[['O Monge e o Executivo','James Hunter','#00697a'],['Dom Casmurro','Machado de Assis','#b5402a'],['Garra','Angela Duckworth','#2c4a8a'],['Flores para Algernon','Daniel Keyes','#3e7a3a'],['Independência','Paulo Rezzutti','#1d2b33'],['Liturgia do Ordinário','Tish Warren','#7b4a86']];
-const PREP=[['consulta','Marcar a consulta médica','2026-12-29'],['sala','Ver onde e em que horário vou treinar','2026-12-30'],['contas','Listar as contas fixas e os vencimentos','2026-12-30'],['caderno','Separar o caderno, a Bíblia e O Monge e o Executivo','2026-12-31'],['carregador','Tirar o carregador do quarto','2026-12-31'],['medidas','Anotar peso e cintura iniciais','2027-01-01'],['board','Revisar o longboard e separar a proteção','2027-01-02'],['mercado','Fazer mercado e o primeiro preparo da semana','2027-01-03']];
-const EX=[['Sentar e levantar',62,38,'M60 54L56 92L88 94L88 128M60 62L90 68','M36 102H68M40 102V130M64 102V130'],['Flexão na parede',84,36,'M34 128L56 88L76 52M76 54L110 60','M116 24V130'],['Remada',104,50,'M50 128L58 108L46 84L88 62M86 64L74 88L84 104','M74 108H94M74 102V114M94 102V114'],['Elevar o quadril',24,118,'M40 122L74 94L102 90L104 127M42 126L68 127','M74 78V58M67 65L74 58L81 65'],['Prancha, 15 a 20 s',24,88,'M40 96L82 110L104 126L120 116M40 96L40 127L22 127','M12 132H124']];
-const exs='<p>Aqueça 5 min. 2 séries de 10, com 1 min de descanso. Pare quando ainda daria para fazer mais 2 ou 3.</p><div class="ex">'+EX.map(e=>`<div><svg viewBox="0 16 136 120" aria-hidden="true"><path d="${e[4]}" fill="none" stroke="currentColor" opacity=".45" stroke-width="4" stroke-linecap="round"/><circle cx="${e[1]}" cy="${e[2]}" r="9" fill="currentColor"/><path d="${e[3]}" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/></svg>${e[0]}</div>`).join('')+'</div><p>Dor no peito, tontura ou falta de ar fora do normal: pare e procure atendimento.</p>';
+const PREP=[['consulta','Marcar a consulta médica','2026-12-29'],['sala','Ver onde e em que horário vou treinar','2026-12-30'],['contas','Listar as contas fixas e os vencimentos','2026-12-30'],['caderno','Separar o caderno, a Bíblia e O Monge e o Executivo','2026-12-31'],['carregador','Tirar o carregador do quarto','2026-12-31'],['cadastro','Cadastrar minhas contas em Ajustes','2026-12-31'],['medidas','Anotar peso e cintura iniciais','2027-01-01'],['board','Revisar o longboard e separar a proteção','2027-01-02'],['pares','Combinar quem me discipula e quem eu acompanho','2027-01-02'],['mercado','Fazer mercado e o primeiro preparo da semana','2027-01-03']];
+const EX={"sentar":["Sentar e levantar","Encoste no banco e suba empurrando o chão com os pés.",62,38,"M60 54L56 92L88 94L88 128M60 62L90 68","M36 102H68M40 102V130M64 102V130"],"supino":["Supino no chão","Deitado, joelhos dobrados. Desça até o braço tocar o chão. Sem halteres, faça flexão na parede.",22,114,"M37 120L78 120L98 92L108 127M44 118L48 74","M36 70H60M36 61V79M60 61V79M12 132H124"],"remada":["Remada com uma mão apoiada","Costas retas. Puxe o cotovelo para trás, perto do corpo. Faça dos dois lados.",104,46,"M46 128L56 106L44 80L88 60M86 62L110 86M84 62L70 82L80 100","M70 106H92M70 99V113M92 99V113M98 92H128M102 92V130M124 92V130"],"quadril":["Elevar o quadril","Suba apertando o glúteo, segure 1 segundo e desça devagar.",24,118,"M40 122L74 94L102 90L104 127M42 126L68 127","M74 78V58M67 65L74 58L81 65"],"prancha":["Prancha, 15 a 20 s","Corpo reto. Se pesar na lombar, apoie os joelhos.",24,88,"M40 96L82 110L104 126L120 116M40 96L40 127L22 127","M12 132H124"],"alternada":["Rosca alternada","Um braço de cada vez, cotovelo parado ao lado do corpo.",62,34,"M62 50V88M62 88L52 128M62 88L74 128M62 56L54 78L52 98M62 56L68 80L90 66","M40 100H64M40 93V107M64 93V107M84 54L98 76"],"martelo":["Rosca martelo","Polegar para cima. Suba e desça sem balançar o corpo.",62,34,"M62 50V88M62 88L52 128M62 88L74 128M62 56L66 82L90 74","M94 60V88M86 60H102M86 88H102"],"ombro":["Desenvolvimento sentado","Empurre para cima soltando o ar. Não prenda a respiração.",68,50,"M68 66V102M68 102L48 104L46 130M68 102L88 104L90 130M68 72L44 70L46 42M68 72L92 70L90 42","M36 36H56M36 28V44M56 28V44M80 36H100M80 28V44M100 28V44M56 112H80"],"lateral":["Elevação lateral","Bem leve. Suba só até a altura do ombro.",68,34,"M68 50V88M68 88L56 128M68 88L80 128M68 56L44 58L24 60M68 56L92 58L112 60","M18 50V70M118 50V70"],"giro":["Giro sentado","Pés no chão. Gire devagar para um lado e para o outro, sem peso no começo.",46,52,"M48 68L42 116L76 92L92 127M48 76L64 86L82 72","M100 56C114 64 114 82 100 90M108 92L99 91L102 82M12 132H124"],"joelho":["Joelho ao cotovelo","Em pé, suba um joelho por vez e leve o cotovelo até ele.",66,36,"M66 52V90L64 128M66 90L92 86L90 110M66 58L88 72L78 46M66 58L48 74L62 86",""],"passo":["Polichinelo sem salto","Abra uma perna de cada vez e suba os braços.",68,42,"M68 58V92M68 92L44 128M68 92L92 128M68 62L42 50L48 24M68 62L94 50L88 24",""],"agacha":["Agachar e abrir os braços","Desça só até onde o joelho deixar e suba abrindo os braços.",62,40,"M60 56L48 90L84 92L78 128M59 64L94 58","M112 82V48M105 55L112 48L119 55"],"escala":["Escalador na parede","Mãos na parede. Leve um joelho por vez à frente, sem correr.",88,36,"M32 128L58 88L78 52M78 54L110 58M58 88L88 88L82 112","M116 22V130"]};
+const exl=a=>'<div class="ex">'+a.map(k=>EX[k]).map(e=>`<div><svg viewBox="0 16 136 120" aria-hidden="true"><path d="${e[5]}" fill="none" stroke="currentColor" opacity=".45" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${e[2]}" cy="${e[3]}" r="9" fill="currentColor"/><path d="${e[4]}" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>${e[0]}</b>${e[1]}</span></div>`).join('')+'</div>';
+const PARE='<p>Dor no peito, tontura ou falta de ar fora do normal: pare e procure atendimento.</p>';
+const TR={1:['corpo todo',['sentar','supino','remada','quadril','prancha']],3:['costas e braços',['sentar','remada','alternada','martelo','quadril']],5:['peito e ombros',['sentar','supino','ombro','lateral','giro']]};
+const forca=(w,q,s)=>`<p>Aqueça 5 min na esteira ou marchando. Depois, ${s<'2027-01-18'?'1 série de 10 de cada':['2 séries de 10','3 séries de 10','3 séries de 12','3 séries de 12'][q]+' de cada'}, com 1 min de descanso. Use um peso com que ainda daria para fazer mais 2 ou 3.</p>${exl(TR[w][1])}<p>Quando ficar fácil em dois treinos seguidos, suba o peso um pouco.</p>${PARE}`;
+const leve=q=>`<p>Caminhe ou pedale no ritmo em que dá para conversar. No fim, faça ${[2,3,3,4][q]} voltas deste circuito sem saltos: 20 s de movimento e 20 s de descanso.</p>${exl(['joelho','passo','agacha','escala'])}<p>Joelho ou tornozelo reclamou? Fique só na caminhada ou na bicicleta.</p>${PARE}`;
 const li=(...a)=>'<ul>'+a.map(x=>`<li>${x}</li>`).join('')+'</ul>';
-const TEMA=['pessoas e feedback','indicadores e planejamento','fotografia: exposição','fotografia: composição e ensaio'];
 const COM=['Metade salada e legumes, um quarto proteína, um quarto arroz e feijão','Prato montado e água no lugar de refrigerante','Prato montado; marmita em 3 dias da semana','Prato montado; delivery só 1 ou 2 vezes na semana'];
-const MIN=[['m-palavra','1 versículo e 1 minuto de oração','palavra'],['m-mov','10 minutos andando','mov'],['m-comida','Água no lugar do refrigerante','comida'],['m-leitura','2 páginas do livro','leitura'],['m-sono','Celular fora da cama','sono']];
-const NOMES={sono:'Dormir 7 horas',palavra:'Palavra e oração',habilidade:'Habilidade no trajeto',prato:'Prato montado',caminhada:'Caminhada',treino:'Treino de força',casa:'Casa em dia',leitura:'Leitura',nova:'Palavra nova',celular:'Celular longe da cama',praia:'Praia e longboard',mercado:'Mercado e cama limpa',peso:'Pesagem',maior:'Tarefa maior da casa',comunhao:'Comunhão e descanso',comida:'Comida da semana',dinheiro:'Dinheiro da semana',revisao:'Revisão da semana',salario:'Dia do salário'};
+const MIN=[['m-palavra','1 versículo e 1 minuto de oração','palavra'],['m-mov','10 minutos de academia ou andando','mov'],['m-comida','Água no lugar do refrigerante','comida'],['m-leitura','2 páginas do livro','leitura'],['m-sono','Celular fora da cama','sono']];
+const NOMES={sono:'Dormir no horário',acordar:'Acordar cedo',palavra:'Palavra e oração',habilidade:'Estudo',adiada:'O que eu ia adiar',prato:'Prato montado',caminhada:'Caminhada ao ar livre',cuidar:'Cuidar de uma pessoa',discipulado:'Discipulado',celula:'Célula',redes:'Aparecer nas redes',treino:'Academia',casa:'Casa em dia',leitura:'Leitura',praia:'Praia e longboard',mercado:'Mercado e cama limpa',dois:'Tempo a dois',conversa:'Conversa do mês',peso:'Pesagem',maior:'Tarefa maior da casa',comunhao:'Igreja',carisma:'Carisma da semana',comida:'Comida da semana',dinheiro:'Contas e dinheiro',revisao:'Planejar a semana',salario:'Dia do salário'};
+const SER=[['Acorda cedo',['acordar']],['Dorme no horário',['sono','m-sono']],['Se alimenta bem',['prato','comida','m-comida']],['Se exercita',['treino','caminhada','praia','m-mov']],['Cuida de pessoas',['cuidar','discipulado','celula','dois','conversa','carisma']],['Está sempre aprendendo',['habilidade','leitura','palavra','m-leitura','m-palavra']]];
+const VENDAS=['abordagem e boas perguntas','proposta, preço e objeções','pós-venda e indicação','processo e números de venda'],FOTO=['luz e exposição','composição e direção de pessoas','edição e entrega','ensaio de 12 fotos'];
+const CAR=['Chame 3 pessoas pelo nome','Escute alguém sem interromper','Faça um elogio sincero e específico','Cumprimente primeiro, com um sorriso','Pergunte por algo que a pessoa contou antes','Conte uma história em 1 minuto','Agradeça a alguém dizendo o motivo','Grave 1 minuto falando e assista'];
+const ult=d=>new Date(d.getFullYear(),d.getMonth()+1,0).getDate(),vence=(dia,s)=>dia>0&&D(s).getDate()===Math.min(+dia,ult(D(s)));
 function plano(s,forcar){
   if(s<START||s>END)return[];
   const x=day(s);if(x.hard&&!forcar)return MIN.map(a=>({id:a[0],t:a[1],hab:a[2],h:''}));
   const d=D(s),w=d.getDay(),q=Math.floor(d.getMonth()/3),L=[],p=(id,h,t,d2,hab,more)=>L.push({id,h,t,d:d2,hab,more}),util=w>0&&w<6;
-  p('sono',util?'05:30':'06:30','Dormi 7 horas ou mais','A noite que passou','sono');
+  const sem=Math.round((D(mon(s))-D(START))/6048e5),c=S.cfg;
+  if(util)p('acordar','05:30','Levantar às 05:30','No primeiro alarme',null);
+  p('sono','05:30','Dormi no horário','Ontem, até 22:30, celular longe da cama','sono');
   if(util)p('palavra','05:40','Palavra e oração','15 min, sem prazo','palavra',li('Orar, 2 min: peça entendimento','Ler, 7 min: pare quando algo falar com você','Anotar, 3 min: o que faço hoje com isso?','Orar, 3 min: gratidão, pedidos e uma pessoa')+(s<'2027-01-09'?'<p>Nesta semana: Marcos 1 a 3.</p>':''));
-  if(w==1||w==5)p('habilidade','06:20',q<2?'20 min de liderança no trajeto':'20 min de fotografia','Tema: '+TEMA[q].replace('fotografia: ',''));
+  if(w==1||w==3||w==5)p('habilidade','06:20',w==3?'Estudar fotografia, 20 min':'Estudar vendas e atendimento, 20 min','Tema: '+(w==3?FOTO:VENDAS)[q],null,'<p>Termine com uma coisa para testar hoje.</p>');
+  if(util)p('adiada','08:00','Fazer primeiro o que eu ia adiar','10 min bastam para começar',null,'<p>Escolha uma só. Comece antes de abrir as redes.</p>');
   if(util)p('prato','Almoço','Prato montado',COM[q],'comida');
-  if(w==3||(q>0&&w==5)||(q>1&&w==1))p('caminhada','Almoço',`Caminhada de ${[20,20,25,30][q]} min`,'No ritmo em que dá para conversar','mov');
-  if(w==2||w==4)p('treino','19:05',`Treino de ${[30,35,40,40][q]} min`,'Antes de sentar no sofá','mov',exs);
-  if(util)p('casa',w==2||w==4?'Noite':'19:05',['','Casa: roupa','Casa: só a louça','Casa: banheiro','Casa: só a louça','Casa: chão'][w],'10 minutos');
+  if(w==4)p('caminhada','Almoço',`Caminhar ao ar livre, ${[15,20,20,30][q]} min`,'Sem fone, olhando em volta','mov');
+  if(w==2)p('cuidar','Almoço','Cuidar de uma pessoa','Mensagem, ligação ou oração, 10 min',null,li('Quem precisa de mim nesta semana?','Pergunte como a pessoa está e escute','Anote para lembrar de voltar ao assunto'));
+  if(w==4)p('discipulado','Almoço',sem%2?'Discipular alguém':'Ser discipulado',sem%2?'Marcar ou ter a conversa com quem eu acompanho':'Marcar ou ter a conversa com quem me acompanha');
+  if(w==2||w==6)p('redes',w==2?'Almoço':'Manhã',`Aparecer nas redes${c.marca?' da '+c.marca:''}`,w==2?'10 min: grave ou publique falando com a câmera':'Um bastidor do dia, sem produzir demais');
+  if(util){const f=w%2;p('treino','19:05',f?`Academia: ${TR[w][0]}, ${[30,35,40,40][q]} min`:`Academia: leve, ${[20,25,30,30][q]} min`,s<'2027-02-01'?'Em janeiro, 20 min já contam':'Antes de sentar no sofá','mov',f?forca(w,q,s):leve(q))}
+  if(util)p('casa','19:45',['','Casa: roupa','Casa: só a louça','Casa: banheiro','Casa: só a louça','Casa: chão'][w],'10 minutos');
   if(w==6){
-    p('praia','Manhã','Praia e longboard',`Ou caminhada de ${[20,35,45,60][q]} min. Conta igual`,'mov','<p>Capacete, joelheira e protetor de punho. Piso liso e plano, água e protetor solar.</p>');
-    p('mercado','Tarde','Mercado com lista e cama limpa','Não vá com fome');
     p('peso','Manhã','Me pesar','Mesmo horário, uma vez por semana');
-    if(d.getDate()<8)p('maior','Tarde','Tarefa maior da casa','Geladeira, forno, armários ou gavetas');
+    p('praia','Manhã','Praia e longboard',`Ou caminhada de ${[20,35,45,60][q]} min. Cobre uma falta na academia`,'mov','<p>Capacete, joelheira e protetor de punho. Piso liso e plano, água e protetor solar.</p>');
+    p('mercado','Manhã','Mercado com lista e cama limpa','Não vá com fome');
+    if(d.getDate()<8)p('maior','Manhã','Tarefa maior da casa','Geladeira, forno, armários ou gavetas');
+    p('dois','15:00',c.par?`Tempo com ${c.par}`:'Tempo a dois','Tarde reservada, sem trabalho e sem celular');
+    if(d.getDate()+7>ult(d))p('conversa','15:00',c.par?`Conversa do mês com ${c.par}`:'Conversa do mês','1 h, antes do passeio',null,li('O que foi bom entre nós neste mês?','O que precisa de ajuste?','Contas e planos de dinheiro','Agenda do mês que vem: compromissos, folgas e um passeio'));
   }
   if(!w){
-    p('comunhao','Manhã','Comunhão e descanso','Um dia para respirar');
+    p('comunhao','Manhã','Ir à igreja','Chegue antes e fique um pouco depois');
+    p('carisma','Manhã','Carisma: '+CAR[(sem+8)%8].toLowerCase(),'Um desafio por semana');
     p('comida','Tarde','Preparar a comida da semana','1 h: arroz, feijão, proteína, legumes e frutas');
-    p('dinheiro','Tarde','Dinheiro da semana','15 min',null,li('Anotar os gastos da semana','Ver o que vence nos próximos 7 dias','Conferir quanto sobra até o salário'));
-    p('revisao','Noite',/-(04-04|07-04|10-03)$/.test(s)?'Revisão do trimestre':'Revisão da semana','10 min, na aba Histórico',null,li('O que ficou fácil?','O que travou e precisa diminuir?','Pelo que sou grato?'));
+    p('dinheiro','Tarde','Contas e dinheiro','15 min',null,li('Pagar ou agendar tudo que vence nos próximos 7 dias','Anotar os gastos da semana','Conferir quanto sobra até o salário'));
+    p('revisao','Tarde',/-(04-04|07-04|10-03)$/.test(s)?'Revisar o trimestre e planejar a semana':'Planejar a semana','20 min',null,li('O que travou e precisa diminuir?','Compromissos e horários dos 7 dias','De quem vou cuidar nesta semana?','A coisa que estou adiando entra na segunda'));
   }
-  if([0,1,3,5].includes(w))p('leitura','21:15','Leitura de 15 min',LIV[Math.floor(d.getMonth()/2)][0],'leitura');
-  if([1,3,5].includes(w))p('nova','21:15','Uma palavra nova','Guarde na sua Estante');
-  if(w<6)p('celular','21:30','Celular longe da cama','Luz apagada às 22:00');
-  if(+S.cfg.dia===d.getDate())p('salario','Hoje','Dia do salário','30 min',null,li('Pagar as contas fixas','Separar o valor guardado','Definir o limite do mês'));
-  for(const c of S.cfg.minhas||[])if(c.dias.includes(w)&&s>=c.de&&(!c.ate||s<c.ate))p(c.id,c.h||'',c.t,'Ação sua');
+  if([0,1,3,5].includes(w))p('leitura','21:15','Leitura de 15 min',LIV[Math.floor(d.getMonth()/2)][0]+', e uma palavra nova','leitura');
+  if(c.cel!=null&&c.cel===w)p('celula','Noite','Célula','Chegue com uma pessoa em mente');
+  if(vence(c.dia,s))p('salario','Hoje','Dia do salário','30 min',null,li('Pagar as contas fixas','Separar o valor guardado','Separar a parte do equipamento fotográfico','Definir o limite do mês'));
+  for(const k of c.contas||[])if(vence(k.dia,add(s,1)))p('conta-'+k.id,'Hoje','Pagar '+k.n,'Vence amanhã');
+  for(const m of c.minhas||[])if(m.dias.includes(w)&&s>=m.de&&(!m.ate||s<m.ate))p(m.id,m.h||'',m.t,'Ação sua');
   const o={'Manhã':'06:30','Almoço':'12:00','Tarde':'14:00','Noite':'20:30','Hoje':'18:00','':'23:00'},k=a=>o[a.h]||a.h;
   return L.filter(a=>!(S.cfg.off?.[a.id]&&s>=S.cfg.off[a.id])).sort((a,b)=>k(a)<k(b)?-1:k(a)>k(b)?1:0);
 }
@@ -146,8 +163,8 @@ const semana=m=>{const o={n:{},ok:0};for(const h in HAB){o.n[h]=0;for(let i=0;i<
 const placar=s=>{const p=plano(s);return[p.filter(a=>feito(s,a.id)).length,p.length]};
 const range=function*(a,b){for(let s=a;s<=b;s=add(s,1))yield s};
 function medalhas(){
-  const h=hoje(),T={t:0,p:0,b:0},sem=[],mes={};let casa=0,peso;
-  if(h>=START)for(const s of range(START,h<END?h:END)){const x=day(s),n=x.done||{};if(n.treino)T.t++;if(n.palavra||n['m-palavra'])T.p++;if(n.praia&&x.sab!=='caminhada')T.b++;if(n.dinheiro){const k=s.slice(0,7);mes[k]=(mes[k]||0)+1}if(x.peso)peso=x.peso}
+  const h=hoje(),T={t:0,p:0,b:0,c:0,a:0,r:0,v:0},sem=[],mes={};let casa=0,peso;
+  if(h>=START)for(const s of range(START,h<END?h:END)){const x=day(s),n=x.done||{};if(n.treino)T.t++;if(n.palavra||n['m-palavra'])T.p++;if(n.praia&&x.sab!=='caminhada')T.b++;if(n.adiada)T.a++;if(n.redes)T.r++;if(n.conversa)T.v++;T.c+=(n.cuidar?1:0)+(n.discipulado?1:0)+(n.celula?1:0);if(n.dinheiro){const k=s.slice(0,7);mes[k]=(mes[k]||0)+1}if(x.peso)peso=x.peso}
   if(h>=START)for(let m=START;m<=h;m=add(m,7)){if(semana(m).sim)sem.push(Math.floor(D(m).getMonth()/3));let c=0;for(let i=0;i<5;i++)if(feito(add(m,i),'casa'))c++;if(c>=4)casa++}
   const p0=+S.cfg.peso0,perda=p0&&peso?Math.max(0,(p0-peso)/p0*100):0;
   return[
@@ -162,8 +179,20 @@ function medalhas(){
    ['sem36','36','semanas no ano','Viagem ou dia em família',sem.length,36,'36 semanas cumpridas em 2027. O que mudou em mim: '],
    ['pra10','10','idas à praia','Acessório de longboard',T.b,10,'10 idas à praia de longboard. O mar é a melhor academia.'],
    ['casa12','12','semanas de casa em dia','Uma planta para a casa',casa,12,'12 semanas de casa em dia, 10 minutos por vez.'],
-   ['din3','3','meses de gastos anotados','Cinema ou passeio',Object.values(mes).filter(n=>n>=3).length,3,'3 meses anotando tudo: o que descobri foi ']];
+   ['din3','3','meses de gastos anotados','Cinema ou passeio',Object.values(mes).filter(n=>n>=3).length,3,'3 meses anotando tudo: o que descobri foi '],
+   ['con6','6','conversas do mês','Um fim de semana a dois',T.v,6,'6 meses parando para conversar e planejar juntos.'],
+   ['cui30','30','cuidados com pessoas','Um almoço com alguém querido',T.c,30,'30 vezes lembrando que gente vem antes de tarefa.'],
+   ['adi50','50','coisas sem adiar','Uma tarde livre, sem culpa',T.a,50,'50 coisas que eu ia adiar, e fiz.'],
+   ['red40','40','aparições nas redes','Um acessório de fotografia',T.r,40,'40 vezes aparecendo. A primeira foi a mais difícil.']];
 }
+
+const valido=s=>{const[a,b]=placar(s);return b>0&&a/b>=.5};
+function constancia(){ // uma falha não quebra; duas seguidas, sim
+  let n=0,f=0,s=hoje();if(s>END)s=END;if(s>=START&&valido(s))n++;
+  for(s=add(s,-1);s>=START&&f<2;s=add(s,-1))if(valido(s)){n++;f=0}else f++;
+  return n;
+}
+const serDia=s=>{const p=plano(s);return SER.map(([t,ids])=>{const q=p.filter(a=>ids.includes(a.id));return[t,q.length,q.filter(a=>feito(s,a.id)).length]}).filter(x=>x[1])};
 
 /* ---------- desenho ---------- */
 function ceu(h=new Date().getHours()){return h<5||h>=19?['#0b2146','#2f5583','#f3f0d8','#123f5c','#0b2a3d','#25506a']:h<8?['#4e79b8','#ffb79a','#ffe08a','#4d9bb0','#1f6f86','#6d7fa6']:h<17?['#1583c4','#9adcec','#fff3b0','#19a3b0','#05798c','#4f9fae']:['#5b3f8c','#ff8a5c','#ffd75e','#c8697a','#2c5f80','#7c5487']}
@@ -179,14 +208,14 @@ const medal=(n,w)=>`<svg viewBox="0 0 84 92" aria-hidden="true"><path d="M26 52L
 
 /* ---------- telas ---------- */
 const RZ=['Cansaço','Trânsito','Esqueci','Sem tempo','Sem vontade','Imprevisto'];
-const DICA={'Cansaço':'Quando estiver exausto, ative o dia difícil. A versão mínima também conta.','Trânsito':'Se chegar tarde demais, leve o treino para sábado, antes do mercado.','Esqueci':'Deixe o que você precisa à vista na noite anterior.','Sem tempo':'Corte o tempo pela metade e mantenha o horário.','Sem vontade':'Comece por 2 minutos. Se ainda não quiser, pare sem culpa.','Imprevisto':'Imprevisto não é falha de rotina. Recomece no dia seguinte.'};
+const DICA={'Cansaço':'Quando estiver exausto, ative o dia difícil. A versão mínima também conta.','Trânsito':'Se chegar tarde, faça 10 minutos de academia. O sábado de manhã cobre uma falta.','Esqueci':'Deixe o que você precisa à vista na noite anterior.','Sem tempo':'Corte o tempo pela metade e mantenha o horário.','Sem vontade':'Comece por 2 minutos, sem negociar. Quase sempre você continua.','Imprevisto':'Imprevisto não é falha de rotina. Recomece no dia seguinte.'};
 const diaTxt=s=>{const d=D(s);return`${DN[d.getDay()]}, ${d.getDate()} de ${MN[d.getMonth()]}`};
 const nome=()=>S.cfg.nome??'';
 const saud=()=>{const h=new Date().getHours();return(h<5?'Boa noite':h<12?'Bom dia':h<18?'Boa tarde':'Boa noite')+(nome()?`, ${nome()}`:'')};
 function linha(a,s){
   const h=hoje(),on=feito(s,a.id),fut=s>h,miss=!on&&s<h,x=day(s),ab=S.open[a.id],
-  extra=(a.more||'')+(a.id==='praia'?`<div class="chips">${['longboard','caminhada'].map(o=>`<button data-sab="${o}" id="sab-${o}" aria-pressed="${(x.sab||'longboard')===o}" ${fut?'disabled':''}>Fui de ${o}</button>`).join('')}</div>`:'')+(a.id==='peso'?`<label>Peso de hoje, em kg<input id="peso" inputmode="decimal" data-in="peso" value="${esc(x.peso?num(x.peso):'')}" ${fut?'disabled':''}></label>`:'')+(a.id==='palavra'?`<label>O que ficou de hoje, em uma linha<input id="verso" data-in="verso" value="${esc(x.verso)}" ${fut?'disabled':''}></label>`:'');
-  const vai=a.id==='leitura'||a.id==='nova'?'est':a.id==='revisao'?'hist':'';
+  extra=(a.more||'')+(a.id==='praia'?`<div class="chips">${['longboard','caminhada'].map(o=>`<button data-sab="${o}" id="sab-${o}" aria-pressed="${(x.sab||'longboard')===o}" ${fut?'disabled':''}>Fui de ${o}</button>`).join('')}</div>`:'')+(a.id==='peso'?`<label>Peso de hoje, em kg<input id="peso" inputmode="decimal" data-in="peso" value="${esc(x.peso?num(x.peso):'')}" ${fut?'disabled':''}></label>`:'')+(a.id==='adiada'?`<label>O que eu estava adiando<input id="adiada" data-in="adiada" value="${esc(x.adiada)}" ${fut?'disabled':''}></label>`:'')+(a.id==='palavra'?`<label>O que ficou de hoje, em uma linha<input id="verso" data-in="verso" value="${esc(x.verso)}" ${fut?'disabled':''}></label>`:'');
+  const vai=a.id==='leitura'?'est':a.id==='revisao'?'hist':'';
   return`<div class="a ${on?'on':miss?'miss':''}"><button class="ck" id="ck-${esc(a.id)}" data-ck="${esc(a.id)}" role="checkbox" aria-checked="${on}" aria-label="${esc(a.t)}" ${fut||!S.ok?'disabled':''}>${ico(miss?'M6 6l12 12M18 6L6 18':IC.hoje)}</button><button class="tx" id="tx-${esc(a.id)}" ${extra?`data-op="${esc(a.id)}" aria-expanded="${!!ab}"`:vai?`data-tab="${vai}"`:`data-ck="${esc(a.id)}" ${fut||!S.ok?'disabled':''}`}><b>${esc(a.t)}</b><small>${esc(a.d||'')}${extra?(ab?' · fechar':' · abrir'):vai?' · ir para lá':''}</small></button><span class="h">${esc(a.h)}</span>${extra&&ab?`<div class="more">${extra}</div>`:''}</div>`;
 }
 const prepL=L=>L.map(([id,t,d])=>`<div class="a ${S.cfg.prep?.[id]?'on':''}"><button class="ck" id="pr-${id}" data-pr="${id}" role="checkbox" aria-checked="${!!S.cfg.prep?.[id]}" aria-label="${t}" ${S.ok?'':'disabled'}>${ico(IC.hoje)}</button><button class="tx" data-pr="${id}" id="pt-${id}" ${S.ok?'':'disabled'}><b>${t}</b></button><span class="h">${d===hoje()?'hoje':D(d).getDate()+'/'+(D(d).getMonth()+1)}</span></div>`).join('');
@@ -197,20 +226,20 @@ function tHoje(){
     return[f/PREP.length,`${saud()}`,`Preparação: ${f} de ${PREP.length} prontos`,`<h2>Antes da largada</h2><p>O plano começa na segunda, 4 de janeiro. Até lá, resolva um ou dois itens por dia. Use a seta para espiar os próximos dias.</p>${prepL(PREP)}`];
   }
   const p=plano(s),[f,n]=placar(s),falta=p.filter(a=>!feito(s,a.id)),on=add(s,-1),b=[];
-  if(s===h&&on>=START&&!day(on).fim){const[a,c]=placar(on);if(a<c)b.push(`<div class="box c"><h3>Ontem ficaram ${c-a} de ${c}</h3><p>O que atrapalhou? Leva menos de um minuto.</p><button class="btn" id="ontem" data-dia="${on}">Ver o dia de ontem</button></div>`)}
+  if(s===h&&on>=START&&!day(on).fim){const[a,c]=placar(on);if(a<c)b.push(`<div class="box c"><h3>Ontem ficaram ${c-a} de ${c}</h3><p>${valido(on)?'O que atrapalhou? Leva menos de um minuto.':'Falhar um dia acontece. Só não falhe dois seguidos: hoje, faça pelo menos o mínimo.'}</p><button class="btn" id="ontem" data-dia="${on}">Ver o dia de ontem</button></div>`)}
   if(s>h)b.push('<p style="margin-top:18px">Este é um dia futuro. Você marca quando ele chegar.</p>');
-  b.push(`<h2>${x.hard?'Hoje, só o mínimo':s===h?'Seu plano de hoje':'O plano do dia'}</h2>`,p.map(a=>linha(a,s)).join('')||'<p>Nada planejado para este dia.</p>');
+  b.push(`<h2>${x.hard?'Hoje, só o mínimo':s===h?'Seu plano de hoje':'O plano do dia'}</h2>`,p.length?`<p style="margin-bottom:8px">${s===h?'Hoje sou':'Neste dia, sou'} a pessoa que:</p><ul class="ser">${serDia(s).map(([t,a,b])=>`<li class="${b?'sim':''}">${b?ico(IC.hoje):''}${t}</li>`).join('')}</ul>`:'',p.map(a=>linha(a,s)).join('')||'<p>Nada planejado para este dia.</p>');
   if(s<=h){
     b.push(`<div class="row"><button class="btn b2" id="hard" data-hard="1" aria-pressed="${!!x.hard}" ${S.ok?'':'disabled'}>${x.hard?'Voltar ao plano completo':'Dia difícil: fazer só o mínimo'}</button></div>`);
-    b.push(`<div class="box"><h3>Fechar o dia</h3>`+(falta.length&&s===h&&!x.fim?`<p style="margin-top:8px">${falta.length===1?'Falta 1 item':`Faltam ${falta.length} itens`}. Antes de dormir, feche o dia e marque o que atrapalhou.</p>`:falta.length?'<p style="margin-top:8px">Toque no que atrapalhou cada item.</p>'+falta.map(a=>`<b>${esc(a.t)}</b><div class="chips">${RZ.map((r,i)=>`<button id="rz-${esc(a.id)}-${i}" data-rz="${i}" data-a="${esc(a.id)}" aria-pressed="${x.pq?.[a.id]===r}" ${S.ok?'':'disabled'}>${r}</button>`).join('')}</div>`).join(''):'<p style="margin-top:8px">Tudo feito. Agradeça e descanse.</p>')+`<label>Uma linha sobre hoje<textarea id="nota" data-in="nota">${esc(x.nota)}</textarea></label><div class="row"><button class="btn" id="fim" data-fim="1" ${S.ok?'':'disabled'}>${x.fim?'Reabrir o dia':'Fechar o dia'}</button>${f?'<button class="btn b2" id="pday" data-post="dia">Criar post do dia</button>':''}</div>${x.fim?`<p>${falta.length?`Você fez ${f} de ${n}. Sem dívida: amanhã você só recomeça.`:'Dia completo.'}</p>`:''}</div>`);
+    b.push(`<div class="box"><h3>Fechar o dia</h3>`+(falta.length&&s===h&&!x.fim?`<p style="margin-top:8px">${falta.length===1?'Falta 1 item':`Faltam ${falta.length} itens`}. Antes de dormir, feche o dia e marque o que atrapalhou.</p>`:falta.length?'<p style="margin-top:8px">Toque no que atrapalhou cada item.</p>'+falta.map(a=>`<b>${esc(a.t)}</b><div class="chips">${RZ.map((r,i)=>`<button id="rz-${esc(a.id)}-${i}" data-rz="${i}" data-a="${esc(a.id)}" aria-pressed="${x.pq?.[a.id]===r}" ${S.ok?'':'disabled'}>${r}</button>`).join('')}</div>`).join(''):'<p style="margin-top:8px">Tudo feito. Agradeça, deixe o celular longe da cama e descanse.</p>')+`<label>Uma linha sobre hoje<textarea id="nota" data-in="nota">${esc(x.nota)}</textarea></label><div class="row"><button class="btn" id="fim" data-fim="1" ${S.ok?'':'disabled'}>${x.fim?'Reabrir o dia':'Fechar o dia'}</button>${f?'<button class="btn b2" id="pday" data-post="dia">Criar post do dia</button>':''}</div>${x.fim?`<p>${falta.length?`Você fez ${f} de ${n}. Sem dívida: amanhã você só recomeça.`:'Dia completo.'}</p>`:''}</div>`);
   }
   const rest=PREP.filter(q=>!S.cfg.prep?.[q[0]]);if(s===h&&rest.length)b.push(`<h2>Ainda da preparação</h2>${prepL(rest)}`);
   return[n?f/n:0,s===h?saud():diaTxt(s).split(',')[0],n?`${f} de ${n} ${f===1?'feito':'feitos'}`:'',b.join('')];
 }
 function tHist(){
   const h=hoje(),m=S.sem||mon(h<START?START:h>END?END:h),w=semana(m),me=S.mes||(h<START?'2027-01':h.slice(0,7)),[Y,M]=me.split('-').map(Number),n=new Date(Y,M,0).getDate(),pad=(new Date(Y,M-1,1).getDay()+6)%7;
-  let tot=0,ok=0,full=0;const F={},de=h<START?START:add(h,-30)<START?START:add(h,-30);
-  if(h>START)for(const s of range(de,add(h,-1))){const p=plano(s);let k=0;for(const a of p){const o=F[a.id]??={n:0,f:0,t:NOMES[a.id]||a.t,r:{}};o.n++;tot++;if(feito(s,a.id)){k++;ok++}else{o.f++;const r=day(s).pq?.[a.id];if(r)o.r[r]=(o.r[r]||0)+1}}if(p.length&&k===p.length)full++}
+  let tot=0,ok=0;const cst=constancia(),Q=SER.map(x=>[x[0],0,0]),F={},de=h<START?START:add(h,-30)<START?START:add(h,-30);
+  if(h>START)for(const s of range(de,add(h,-1))){const p=plano(s);let k=0;for(const a of p){const o=F[a.id]??={n:0,f:0,t:NOMES[a.id]||a.t,r:{}};o.n++;tot++;if(feito(s,a.id)){k++;ok++}else{o.f++;const r=day(s).pq?.[a.id];if(r)o.r[r]=(o.r[r]||0)+1}}for(const[t,,b]of serDia(s)){const z=Q.find(x=>x[0]===t);z[1]++;if(b)z[2]++}}
   const arr=Object.values(F),pior=arr.filter(o=>o.f).sort((a,b)=>b.f/(b.n+2)-a.f/(a.n+2)).slice(0,4),bom=arr.filter(o=>o.n>o.f).sort((a,b)=>(b.n-b.f)/(b.n+2)-(a.n-a.f)/(a.n+2)).slice(0,3);
   const cel=(s,k)=>{const y=hab(s,k),pl=s>=START&&plano(s,1).some(a=>a.hab===k);return y?`<i class="y" title="feito">✓</i>`:!pl?'<i title="sem plano"></i>':s<h?'<i class="n" title="não saiu">×</i>':'<i class="w" title="por vir"></i>'};
   const ps=Object.keys(S.days).filter(s=>S.days[s].peso).sort().map(s=>[s,S.days[s].peso]);
@@ -221,7 +250,8 @@ function tHist(){
   <div class="head"><h2>${MN[M-1][0].toUpperCase()+MN[M-1].slice(1)}</h2><div><button data-mes="-1" id="m1" aria-label="Mês anterior" ${me<='2027-01'?'disabled':''}>‹</button><button data-mes="1" id="m2" aria-label="Próximo mês" ${me>='2027-12'?'disabled':''}>›</button></div></div>
   <div class="cal">${['S','T','Q','Q','S','S','D'].map(x=>`<span>${x}</span>`).join('')}${'<span></span>'.repeat(pad)}${[...Array(n)].map((_,i)=>{const s=`${me}-${String(i+1).padStart(2,0)}`,[a,b]=placar(s),fut=s>h||s<START;return`<button data-dia="${s}" id="c-${s}" class="${s===h?'now ':''}${!fut&&s<h&&!a?'z':''}" ${s<START?'disabled':''} aria-label="${diaTxt(s)}: ${a} de ${b}">${fut||!b?'':`<i style="height:${a/b*100}%"></i>`}<u>${i+1}</u></button>`}).join('')}</div>
   <p style="margin-top:12px;color:var(--soft);font-size:15px">Quanto mais cheio, mais você fez. Toque num dia para rever ou corrigir.</p>
-  ${tot?`<div class="nums"><div><b>${Math.round(ok/tot*100)}%</b><span>das ações feitas nos últimos 30 dias</span></div><div><b>${ok}</b><span>${ok===1?'ação cumprida':'ações cumpridas'}</span></div><div><b>${full}</b><span>${full===1?'dia completo':'dias completos'}</span></div></div>
+  ${tot?`<div class="nums"><div><b>${Math.round(ok/tot*100)}%</b><span>das ações feitas nos últimos 30 dias</span></div><div><b>${ok}</b><span>${ok===1?'ação cumprida':'ações cumpridas'}</span></div><div><b>${cst}</b><span>${cst===1?'dia':'dias'} de constância. Só zera se falhar dois seguidos</span></div></div>
+  <h2>Quem estou me tornando</h2>${Q.filter(z=>z[1]).map(z=>`<div class="bar g"><div><span>${z[0]}</span><span>${z[2]} de ${z[1]} dias</span></div><s><i style="width:${z[2]/z[1]*100}%"></i></s></div>`).join('')}
   <h2>Onde mais falhei</h2>${pior.map(o=>{const r=Object.entries(o.r).sort((a,b)=>b[1]-a[1])[0];return`<div class="bar"><div><span>${esc(o.t)}</span><span>${o.f} de ${o.n}</span></div><s><i style="width:${o.f/o.n*100}%"></i></s><small>${r?`Motivo mais comum: ${r[0].toLowerCase()}. ${DICA[r[0]]}`:'Marque o motivo ao fechar o dia para receber uma sugestão.'}</small></div>`}).join('')||'<p>Nenhuma falha no período.</p>'}
   ${bom.length?`<h2>Onde fui melhor</h2>${bom.map(o=>`<div class="bar g"><div><span>${esc(o.t)}</span><span>${o.n-o.f} de ${o.n}</span></div><s><i style="width:${(o.n-o.f)/o.n*100}%"></i></s></div>`).join('')}`:''}`:`<div class="box"><h3>Seu raio-x começa em 5 de janeiro</h3><p style="margin-top:8px">Depois do primeiro dia, esta tela mostra onde você foi bem, onde falhou e por quê.</p></div>`}
   ${ps.length?`<h2>Peso</h2>${graf(ps)}`:''}`];
@@ -232,7 +262,7 @@ function graf(ps){
 }
 function tMed(){
   const L=medalhas(),g=L.filter(m=>m[4]>=m[5]).length;
-  return[g/12,'Conquistas',`${g} de 12 medalhas`,`<h2>Cada medalha tem uma recompensa</h2><div class="md">${L.map(m=>{const w=m[4]>=m[5];return`<article class="${w?'w':''}">${medal(m[1],w)}<h3>${m[2]}</h3><small>${m[3]}</small>${w?`<button class="btn" id="p-${m[0]}" data-post="${m[0]}">Criar post</button>`:`<s><i style="width:${m[4]/m[5]*100}%"></i></s><small>${num(m[4])} de ${m[5]}${m[0]==='peso5'?'%':''}</small>`}${m[0]==='fot12'&&!w?`<button class="btn b2" id="foto" data-foto="1" ${S.ok?'':'disabled'}>Mais uma foto</button>`:''}</article>`}).join('')}</div>`];
+  return[g/L.length,'Conquistas',`${g} de ${L.length} medalhas`,`<h2>Cada medalha tem uma recompensa</h2><div class="md">${L.map(m=>{const w=m[4]>=m[5];return`<article class="${w?'w':''}">${medal(m[1],w)}<h3>${m[2]}</h3><small>${m[3]}</small>${w?`<button class="btn" id="p-${m[0]}" data-post="${m[0]}">Criar post</button>`:`<s><i style="width:${m[4]/m[5]*100}%"></i></s><small>${num(m[4])} de ${m[5]}${m[0]==='peso5'?'%':''}</small>`}${m[0]==='fot12'&&!w?`<button class="btn b2" id="foto" data-foto="1" ${S.ok?'':'disabled'}>Mais uma foto</button>`:''}</article>`}).join('')}</div>`];
 }
 function tEst(){
   const h=hoje(),at=h<START?0:Math.floor(D(h>END?END:h).getMonth()/2),i=S.liv??at,b=LIV[i],pg=+S.cfg.pag?.[i]||0,tt=+S.cfg.tot?.[i]||0,fim=S.cfg.fim?.[i],W=Object.entries(S.words).sort((a,b)=>b[1].d<a[1].d?-1:b[1].d>a[1].d?1:(b[1].n||0)-(a[1].n||0)),lidos=Object.values(S.cfg.fim||{}).filter(Boolean).length;
@@ -249,6 +279,8 @@ function tEst(){
 function tAj(){
   const c=S.cfg,dis=S.ok?'':'disabled';
   return[0,'Ajustes','Do seu jeito',`<h2>Você</h2><label>Como quer ser chamado<input id="nome" data-in="nome" value="${esc(nome())}" ${dis}></label><label>Dia do salário, de 1 a 31<input id="dia" inputmode="numeric" data-in="dia" value="${esc(c.dia)}" ${dis}></label><label>Peso inicial, em kg<input id="peso0" inputmode="decimal" data-in="peso0" value="${esc(c.peso0?num(c.peso0):'')}" ${dis}></label>
+  <h2>Pessoas e agenda</h2><label>Nome de quem divide os sábados com você<input id="par" data-in="par" autocomplete="off" value="${esc(c.par)}" ${dis}></label><label>Nome da sua marca nas redes<input id="marca" data-in="marca" autocomplete="off" value="${esc(c.marca)}" ${dis}></label><p style="margin-bottom:4px">Dia da célula, se tiver</p><div class="chips">${['D','S','T','Q','Q','S','S'].map((x,i)=>`<button type="button" id="cel-${i}" data-cel="${i}" aria-pressed="${c.cel===i}" aria-label="${DN[i]}" ${dis}>${x}</button>`).join('')}</div>
+  <h2>Contas do mês</h2><p>O app lembra na lista do dia anterior ao vencimento.</p><form id="fb"><label>Conta<input id="b1" data-dr="b1" autocomplete="off" value="${esc(S.dr.b1)}"></label><label>Dia do vencimento, de 1 a 31<input id="b2" inputmode="numeric" data-dr="b2" value="${esc(S.dr.b2)}"></label><button class="btn" id="badd" ${dis}>Adicionar conta</button></form>${c.contas?.length?`<ul class="lst">${[...c.contas].sort((a,b)=>a.dia-b.dia).map(k=>`<li><span><b>${esc(k.n)}</b><small>Dia ${esc(k.dia)}</small></span><button data-bdel="${esc(k.id)}" id="bx-${esc(k.id)}">Remover</button></li>`).join('')}</ul>`:''}
   <h2>Cópia de segurança</h2><p>Seus dados ficam só neste aparelho. Salve uma cópia de vez em quando nos Arquivos ou no iCloud.</p><div class="row"><button class="btn" data-copia="1" id="copia">Salvar cópia</button><button class="btn b2" data-volta="1" id="volta">Restaurar cópia</button></div><p id="cmsg" role="status"></p>
   <h2>Criar uma ação sua</h2><form id="fa"><label>O que fazer<input id="a1" data-dr="a1" value="${esc(S.dr.a1)}" autocomplete="off"></label><label>Horário, se tiver<input id="a2" type="time" data-dr="a2" value="${esc(S.dr.a2)}"></label><div class="chips">${['D','S','T','Q','Q','S','S'].map((x,i)=>`<button type="button" id="ad-${i}" data-ad="${i}" aria-pressed="${!!S.dr.ds?.includes(i)}" aria-label="${DN[i]}">${x}</button>`).join('')}</div><button class="btn" id="aadd" ${dis}>Adicionar à rotina</button></form>
   ${(c.minhas||[]).filter(a=>!a.ate).length?`<ul class="lst">${c.minhas.filter(a=>!a.ate).map(a=>`<li><span><b>${esc(a.t)}</b><small>${a.dias.map(i=>DN[i].slice(0,3)).join(', ')} ${esc(a.h)}</small></span><button data-adel="${esc(a.id)}" id="ax-${esc(a.id)}">Remover</button></li>`).join('')}</ul>`:''}
@@ -276,12 +308,12 @@ const chega=()=>{if(dedo||digitando())sujo=true;else render(0,1)};
 
 /* ---------- post ---------- */
 const imgDe=svg=>new Promise((r,j)=>{const i=new Image;i.onload=()=>r(i);i.onerror=j;i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)});
-let ult;
+let foco;
 async function post(k){
   let n,t,leg;
   if(k==='dia'){const[a,b]=placar(S.d);n=`${a}/${b}`;t=a===b?'dia completo':'feitos hoje';leg=`${a} de ${b} no plano de hoje. Um dia de cada vez.`}
   else{const m=medalhas().find(x=>x[0]===k);n=m[1];t=m[2];leg=m[6]}
-  ult=document.activeElement;
+  foco=document.activeElement;
   const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d');
   try{await Promise.all(['700 300px "Barlow Condensed"','600 44px Barlow'].map(f=>document.fonts.load(f)))}catch{}
   const cores=ceu(17);x.fillStyle=cores[0];x.fillRect(0,0,1080,1350);
@@ -294,7 +326,7 @@ async function post(k){
   const url=c.toDataURL('image/png'),arq=await new Promise(r=>c.toBlob(r,'image/png'));
   $('#post').innerHTML=`<img alt="Imagem do post: ${esc(n)} ${esc(t)}" src="${url}"><p>Toque em compartilhar para postar ou salvar nas Fotos.</p><textarea id="leg" aria-label="Legenda">${esc(leg)}</textarea><div class="row">${down?'<button class="btn" id="psave">Compartilhar imagem</button>':''}<button class="btn b2" id="pcopy">Copiar legenda</button><button class="btn b2" id="pfim">Fechar</button></div>`;
   $('#post').hidden=false;$('#pfim').focus();
-  $('#pfim').onclick=()=>{$('#post').hidden=true;document.getElementById(ult?.id)?.focus()};
+  $('#pfim').onclick=()=>{$('#post').hidden=true;document.getElementById(foco?.id)?.focus()};
   $('#pcopy').onclick=async e=>{try{await navigator.clipboard.writeText($('#leg').value);e.target.textContent='Legenda copiada'}catch{$('#leg').select()}};
   if(down)$('#psave').onclick=async e=>{const b=e.target;try{await down.save({filename:`meu-trajeto-${k}.png`,data:arq});b.textContent='Pronto'}catch(e){if(e.name!=='AbortError')b.textContent='Não salvou. Segure a imagem'}};
 }
@@ -323,6 +355,8 @@ document.addEventListener('click',e=>{
   else if(d.foto)cfg(c=>{c.fotos=(+c.fotos||0)+1});
   else if(d.livfim)cfg(c=>{c.fim??={};if(c.fim[d.livfim])delete c.fim[d.livfim];else c.fim[d.livfim]=hoje()});
   else if(d.sw)cfg(c=>{c.off??={};if(c.off[d.sw])delete c.off[d.sw];else c.off[d.sw]=hoje()});
+  else if(d.cel)cfg(c=>{c.cel=c.cel===+d.cel?null:+d.cel});
+  else if(d.bdel)cfg(c=>{c.contas=c.contas.filter(k=>k.id!==d.bdel)});
   else if(d.adel)cfg(c=>{c.minhas.find(a=>a.id===d.adel).ate=hoje()});
   else if(d.wdel){delete S.words[d.wdel];salvar('words/'+d.wdel,null)}
   else return;
@@ -330,14 +364,15 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('submit',e=>{
   e.preventDefault();if(!S.ok)return;const id='x'+Date.now().toString(36);
-  if(e.target.id==='fw'){const w=(S.dr.w1||'').trim();if(!w)return $('#w1').focus();S.words[id]={w,s:(S.dr.w2||'').trim(),d:hoje(),n:Date.now()};salvar('words/'+id,S.words[id]);S.dr.w1=S.dr.w2='';const h=hoje();if(plano(h).some(a=>a.id==='nova')&&!feito(h,'nova'))upd(h,x=>{(x.done??={}).nova=1})}
+  if(e.target.id==='fw'){const w=(S.dr.w1||'').trim();if(!w)return $('#w1').focus();S.words[id]={w,s:(S.dr.w2||'').trim(),d:hoje(),n:Date.now()};salvar('words/'+id,S.words[id]);S.dr.w1=S.dr.w2='';}
+  else if(e.target.id==='fb'){const n=(S.dr.b1||'').trim(),q=parseInt(S.dr.b2);if(!n)return $('#b1').focus();if(!(q>=1&&q<=31))return $('#b2').focus();cfg(c=>{(c.contas??=[]).push({id,n,dia:q})});S.dr.b1=S.dr.b2=''}
   else{const t=(S.dr.a1||'').trim();if(!t)return $('#a1').focus();const dias=S.dr.ds?.length?S.dr.ds:[0,1,2,3,4,5,6];cfg(c=>{(c.minhas??=[]).push({id,t,h:S.dr.a2||'',dias,de:hoje()})});S.dr.a1=S.dr.a2='';S.dr.ds=[]}
   render();
 });
 document.addEventListener('input',e=>{
   const t=e.target,k=t.dataset.in;if(t.dataset.dr)return void(S.dr[t.dataset.dr]=t.value);if(!k||!S.ok)return;
   const v=t.value.trim(),n=parseFloat(v.replace(',','.')),nv=n>0?n:null;
-  if(k==='nota'||k==='verso')upd(S.d,x=>{x[k]=t.value});
+  if(k==='nota'||k==='verso'||k==='adiada')upd(S.d,x=>{x[k]=t.value});
   else if(k==='peso')upd(S.d,x=>{if(nv>30&&nv<300){x.peso=nv;(x.done??={}).peso=1}else delete x.peso});
   else if(k==='pag'||k==='tot')cfg(c=>{(c[k]??={})[t.dataset.i]=nv?Math.round(nv):null});
   else if(k==='peso0')cfg(c=>{c.peso0=nv>30&&nv<300?nv:null});

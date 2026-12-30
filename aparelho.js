@@ -28,7 +28,11 @@ const aparelho=(()=>{
 })();
 {
   navigator.storage?.persist?.().catch(()=>{});
-  if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+  if('serviceWorker'in navigator){
+    const tinha=navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener('controllerchange',()=>{if(tinha&&!/INPUT|TEXTAREA/.test(document.activeElement?.tagName||''))location.reload()});
+    navigator.serviceWorker.register('sw.js').catch(()=>{});
+  }
   const arq=document.getElementById('arq');
   arq.addEventListener('change',async()=>{
     const f=arq.files[0];arq.value='';if(!f)return;const m=()=>document.getElementById('cmsg');
